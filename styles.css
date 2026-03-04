@@ -1,0 +1,817 @@
+:root {
+  --paper: #cdeee6;
+  --paper-deep: #bce5dc;
+  --green: #00a651;
+  --green-dark: #008745;
+  --line: rgba(63, 125, 115, 0.45);
+  --text: #1f5345;
+  --toolbar: rgba(232, 247, 242, 0.96);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(0, 166, 81, 0.09), transparent 30%),
+    linear-gradient(180deg, #efe4dc 0%, #d6cbc3 100%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 0;
+  margin: 0;
+  padding: 0 0.26rem;
+  color: var(--text);
+  background: transparent;
+  outline: none;
+}
+
+.app {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 10px 8px 32px;
+}
+
+.mobile-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(0, 120, 70, 0.12);
+  border-radius: 16px;
+  background: var(--toolbar);
+  backdrop-filter: blur(10px);
+}
+
+.toolbar__group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.screen-switch,
+.tool-button {
+  border: 1px solid rgba(0, 120, 70, 0.18);
+  border-radius: 999px;
+  padding: 10px 14px;
+  color: var(--green-dark);
+  background: #fff;
+  font-weight: 700;
+}
+
+.screen-switch.is-active,
+.tool-button {
+  color: #fff;
+  background: var(--green);
+}
+
+.screens {
+  margin-top: 12px;
+}
+
+.sheet {
+  display: none;
+}
+
+.sheet.is-active {
+  display: block;
+}
+
+body.capture-pdf .sheet {
+  display: block !important;
+}
+
+body.capture-pdf .mobile-toolbar {
+  visibility: hidden;
+}
+
+.paper {
+  width: min(100%, 860px);
+  margin: 0 auto;
+  padding: 18px 20px 16px;
+  border: 1px solid rgba(48, 119, 109, 0.4);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  box-shadow: 0 20px 50px rgba(52, 71, 66, 0.18);
+}
+
+.sheet-head {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1.05fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.uso-box {
+  display: grid;
+  gap: 0;
+}
+
+.box-title,
+.band,
+.mini-table__head,
+.paper-table thead th,
+.group-head th {
+  background: var(--green);
+  color: #fff;
+}
+
+.box-title {
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  text-align: center;
+  padding: 3px 4px;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mini-grid {
+  display: grid;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.mini-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.mini-grid > div,
+.mini-grid > input {
+  min-height: 28px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.mini-grid > :last-child {
+  border-right: 0;
+}
+
+.mini-grid--inputs input {
+  text-transform: none;
+}
+
+.brand-box {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  min-height: 106px;
+  color: var(--green);
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.brand-copy {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+  align-items: center;
+  color: var(--green);
+}
+
+.brand-copy__lud {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.brand-copy__cat {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.mission {
+  margin: 8px 0 10px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.band-field {
+  display: grid;
+  margin-bottom: 8px;
+}
+
+.band {
+  min-height: 28px;
+  border: 1px solid var(--line);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 28px;
+}
+
+.band-field > input {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+
+.quad-grid {
+  display: grid;
+  grid-template-columns: 2.2fr 0.7fr 0.7fr 0.7fr;
+  gap: 8px;
+}
+
+.paper-section {
+  margin-bottom: 10px;
+}
+
+.table-wrap {
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.paper-table thead th,
+.group-head th {
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 4px 3px;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.paper-table thead th:last-child,
+.group-head th:last-child {
+  border-right: 0;
+}
+
+.paper-table thead small {
+  display: block;
+  font-size: 0.52rem;
+  line-height: 1;
+}
+
+.paper-table td {
+  height: 30px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 0;
+}
+
+.paper-table td:last-child {
+  border-right: 0;
+}
+
+.paper-table--changes thead tr:last-child th:nth-child(2),
+.paper-table--changes tbody td:nth-child(2) {
+  border-right: 3px solid rgba(31, 83, 69, 0.78);
+}
+
+.paper-table--changes .group-head th:first-child {
+  border-right: 3px solid rgba(255, 255, 255, 0.72);
+}
+
+.paper-table td input,
+.paper-table td textarea,
+.paper-table td select {
+  height: 100%;
+  min-height: 29px;
+}
+
+.double-boxes,
+.results-grid,
+.officials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.info-box__top {
+  display: grid;
+  min-height: 28px;
+  border: 1px solid var(--line);
+}
+
+.info-box__top--triple {
+  grid-template-columns: minmax(0, 1fr) 84px 126px;
+}
+
+.info-box__title,
+.info-box__meta {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  text-transform: uppercase;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--green);
+}
+
+.info-box__title--center {
+  justify-content: center;
+}
+
+.info-box__meta {
+  justify-content: center;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.info-box__top-input {
+  min-height: 28px;
+  padding: 0 8px;
+  background: rgba(255, 255, 255, 0.88);
+  border-left: 1px solid var(--line);
+}
+
+.mini-table {
+  display: grid;
+  grid-template-columns: 1.6fr 0.84fr;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.mini-table--dt,
+.mini-table--capitan {
+  margin-top: 0;
+}
+
+.mini-table__head {
+  min-height: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  line-height: 28px;
+}
+
+.mini-table__head:last-of-type {
+  border-right: 0;
+}
+
+.mini-table input {
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+
+.mini-table input:nth-last-child(1) {
+  border-right: 0;
+}
+
+.lined-box {
+  position: relative;
+  min-height: 290px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.lined-box textarea {
+  position: absolute;
+  inset: 0;
+  padding: 10px 12px;
+  resize: none;
+}
+
+.acato-cell {
+  display: grid;
+  gap: 4px;
+  justify-content: center;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.acato-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 14px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.acato-option input {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 12px;
+  accent-color: var(--green);
+}
+
+.acato-option span {
+  display: inline-block;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.golero-cell {
+  position: relative;
+}
+
+.golero-cell::before {
+  content: "GOLERO";
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 0.48rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: rgba(31, 83, 69, 0.78);
+  pointer-events: none;
+}
+
+.golero-cell input {
+  padding-top: 10px;
+}
+
+.paper-table--goleadores td {
+  height: 34px;
+}
+
+.goleador-pair {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  height: 100%;
+}
+
+.goleador-pair input:first-child {
+  border-right: 1px solid var(--line);
+}
+
+.goleador-pair input:last-child {
+  border-right: 2px solid rgba(31, 83, 69, 0.72);
+}
+
+.footer-copy {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+
+.footer-copy h3 {
+  margin: 8px 0 6px;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  font-size: 1.05rem;
+}
+
+.footer-copy p {
+  margin: 5px 0;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .paper {
+  padding: 14px 16px 12px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .sheet-head {
+  gap: 12px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .mission {
+  margin: 5px 0 8px;
+  font-size: 0.74rem;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .band-field {
+  margin-bottom: 6px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .paper-section {
+  margin-bottom: 7px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .double-boxes,
+body.capture-pdf .sheet[data-screen="frente"] .results-grid {
+  gap: 12px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .band {
+  min-height: 24px;
+  line-height: 24px;
+  font-size: 0.8rem;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .box-title,
+body.capture-pdf .sheet[data-screen="frente"] .info-box__title,
+body.capture-pdf .sheet[data-screen="frente"] .info-box__meta,
+body.capture-pdf .sheet[data-screen="frente"] .mini-table__head,
+body.capture-pdf .sheet[data-screen="frente"] .paper-table thead th,
+body.capture-pdf .sheet[data-screen="frente"] .group-head th {
+  font-size: 0.72rem;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .mini-grid > div,
+body.capture-pdf .sheet[data-screen="frente"] .mini-grid > input {
+  min-height: 24px;
+  font-size: 0.74rem;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .band-field > input {
+  min-height: 38px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .paper-table td {
+  height: 24px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .paper-table td input,
+body.capture-pdf .sheet[data-screen="frente"] .paper-table td textarea,
+body.capture-pdf .sheet[data-screen="frente"] .paper-table td select {
+  min-height: 23px;
+  font-size: 0.74rem;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .paper-table--goleadores td {
+  height: 26px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .mini-table input {
+  min-height: 34px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .info-box__top,
+body.capture-pdf .sheet[data-screen="frente"] .info-box__title,
+body.capture-pdf .sheet[data-screen="frente"] .info-box__meta,
+body.capture-pdf .sheet[data-screen="frente"] .info-box__top-input {
+  min-height: 24px;
+}
+
+body.capture-pdf .sheet[data-screen="frente"] .info-box__top-input {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 760px) {
+  .app {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .mobile-toolbar {
+    padding: 8px;
+  }
+
+  .paper {
+    padding: 12px 10px 14px;
+  }
+
+  .sheet-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .brand-box {
+    grid-template-columns: 64px 1fr;
+  }
+
+  .brand-mark {
+    min-height: 64px;
+    font-size: 2.4rem;
+  }
+
+  .brand-copy__lud,
+  .brand-copy__cat {
+    font-size: 1rem;
+  }
+
+  .quad-grid,
+  .double-boxes,
+  .results-grid,
+  .officials-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .paper-table thead th,
+  .group-head th,
+  .band,
+  .box-title,
+  .info-box__title,
+  .info-box__meta,
+  .mini-table__head {
+    font-size: 0.68rem;
+  }
+
+  .paper-table td {
+    height: 34px;
+  }
+
+  .paper-table td input,
+  .paper-table td textarea,
+  .paper-table td select {
+    min-height: 33px;
+    font-size: 0.82rem;
+  }
+
+  .band-field > input,
+  .mini-table input {
+    min-height: 40px;
+    font-size: 0.92rem;
+  }
+
+  .info-box__top-input {
+    font-size: 0.86rem;
+  }
+
+  .info-box__top--triple {
+    grid-template-columns: minmax(0, 1fr) 62px 94px;
+  }
+
+  .acato-cell {
+    padding: 2px 4px;
+  }
+
+  .acato-option {
+    gap: 4px;
+  }
+
+  .acato-option span {
+    font-size: 0.6rem;
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: linear-gradient(180deg, #efe4dc 0%, #d6cbc3 100%);
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app {
+    width: auto;
+    padding: 0;
+  }
+
+  .sheet {
+    display: block !important;
+    page-break-after: always;
+    break-after: page;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .paper {
+    position: static;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 12px 14px 12px;
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .mobile-toolbar {
+    display: none !important;
+  }
+
+  .screens,
+  #match-form {
+    margin: 0;
+    padding: 0;
+  }
+
+  .sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .paper-section,
+  .double-boxes,
+  .results-grid,
+  .officials-grid,
+  .info-box,
+  .table-wrap,
+  .lined-box {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sheet-head {
+    grid-template-columns: 1.2fr 2fr 1.05fr !important;
+    gap: 12px !important;
+  }
+
+  .quad-grid {
+    grid-template-columns: 2.2fr 0.7fr 0.7fr 0.7fr !important;
+    gap: 8px !important;
+  }
+
+  .double-boxes,
+  .results-grid,
+  .officials-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+
+  .mission,
+  .footer-copy {
+    font-size: 0.7rem;
+  }
+
+  .box-title,
+  .band,
+  .info-box__title,
+  .info-box__meta,
+  .mini-table__head,
+  .paper-table thead th,
+  .group-head th {
+    font-size: 0.68rem;
+  }
+
+  .mini-grid > div,
+  .mini-grid > input {
+    min-height: 24px;
+    font-size: 0.7rem;
+  }
+
+  .band-field > input,
+  .mini-table input {
+    min-height: 32px;
+  }
+
+  .paper-table td {
+    height: 24px;
+  }
+
+  .paper-table td input,
+  .paper-table td textarea,
+  .paper-table td select {
+    min-height: 23px;
+    font-size: 0.72rem;
+  }
+
+  .paper-table--goleadores td {
+    height: 26px;
+  }
+
+  .lined-box {
+    min-height: 180px;
+  }
+
+  .acato-cell {
+    gap: 3px;
+    padding: 2px 4px;
+  }
+
+  .acato-option span {
+    font-size: 0.58rem;
+  }
+}

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulario LUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="mobile-toolbar no-print">
+        <div class="toolbar__group">
+          <button class="screen-switch is-active" type="button" data-screen-target="frente">
+            Pantalla 1
+          </button>
+          <button class="screen-switch" type="button" data-screen-target="reverso">
+            Pantalla 2
+          </button>
+        </div>
+        <div class="toolbar__group">
+          <button class="tool-button" type="button" data-action="save">Guardar</button>
+          <button class="tool-button" type="button" data-action="print">PDF</button>
+        </div>
+      </header>
+
+      <main class="screens">
+        <form id="match-form">
+          <section class="sheet is-active" data-screen="frente">
+            <div class="paper">
+              <div class="sheet-head">
+                <div class="uso-box">
+                  <div class="box-title">Uso exclusivo de L.U.D.</div>
+                  <div class="mini-grid mini-grid--3">
+                    <div>Partido</div>
+                    <div>Rueda</div>
+                    <div>Fecha</div>
+                  </div>
+                  <div class="mini-grid mini-grid--3 mini-grid--inputs">
+                    <input name="uso_partido" type="text" />
+                    <input name="uso_rueda" type="text" />
+                    <input name="uso_fecha" type="text" />
+                  </div>
+                </div>
+
+                <div class="brand-box">
+                  <div class="brand-mark">LUD</div>
+                  <div class="brand-copy">
+                    <div class="brand-copy__lud">Liga Universitaria de Deportes</div>
+                    <div class="brand-copy__cat">Futbol<br />Categoria<br />Mayores y<br />Reserva</div>
+                  </div>
+                </div>
+
+                <div class="uso-box uso-box--date">
+                  <div class="box-title">Jugado el</div>
+                  <div class="mini-grid mini-grid--3">
+                    <div>Dia</div>
+                    <div>Mes</div>
+                    <div>Ano</div>
+                  </div>
+                  <div class="mini-grid mini-grid--3 mini-grid--inputs">
+                    <input name="jugado_dia" type="text" inputmode="numeric" />
+                    <input name="jugado_mes" type="text" inputmode="numeric" />
+                    <input name="jugado_ano" type="text" inputmode="numeric" />
+                  </div>
+                </div>
+              </div>
+
+              <p class="mission">
+                La mision: "Contribuir en la formacion de los universitarios para la
+                vida y la sociedad a traves de la competencia deportiva amateur"
+              </p>
+
+              <section class="band-field">
+                <div class="band">Club</div>
+                <input name="club" type="text" />
+              </section>
+
+              <section class="band-field">
+                <div class="band">Rival</div>
+                <input name="rival" type="text" />
+              </section>
+
+              <section class="quad-grid">
+                <label class="band-field">
+                  <div class="band">Cancha</div>
+                  <input name="cancha" type="text" />
+                </label>
+                <label class="band-field">
+                  <div class="band">Divisional</div>
+                  <input name="divisional" type="text" />
+                </label>
+                <label class="band-field">
+                  <div class="band">Hora inicio</div>
+                  <input name="hora_inicio" type="text" />
+                </label>
+                <label class="band-field">
+                  <div class="band">Hora final</div>
+                  <input name="hora_final" type="text" />
+                </label>
+              </section>
+
+              <section class="paper-section">
+                <div class="band">Nomina de jugadores titulares</div>
+                <div class="table-wrap">
+                  <table class="paper-table">
+                    <colgroup>
+                      <col style="width: 16%" />
+                      <col style="width: 12%" />
+                      <col style="width: 46%" />
+                      <col style="width: 17%" />
+                      <col style="width: 9%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>N° carne</th>
+                        <th>
+                          N° camiseta
+                        </th>
+                        <th>Nombre y apellido</th>
+                        <th>Firma</th>
+                        <th>Minuto amonestado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="titulares-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="double-boxes">
+                <div class="info-box">
+                  <div class="info-box__top info-box__top--triple">
+                    <div class="info-box__title">Dir. tecnico</div>
+                    <div class="info-box__meta">C.I. N°</div>
+                    <input class="info-box__top-input" name="dt_ci" type="text" />
+                  </div>
+                  <div class="mini-table mini-table--dt">
+                    <div class="mini-table__head">Nombre</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="dt_nombre" type="text" />
+                    <input name="dt_firma" type="text" />
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <div class="info-box__top">
+                    <div class="info-box__title info-box__title--center">Capitan</div>
+                  </div>
+                  <div class="mini-table mini-table--capitan">
+                    <div class="mini-table__head">N° carne</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="capitan_carne" type="text" />
+                    <input name="capitan_firma" type="text" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="paper-section">
+                <div class="band">Cambios</div>
+                <div class="table-wrap">
+                  <table class="paper-table paper-table--changes">
+                    <colgroup>
+                      <col style="width: 11%" />
+                      <col style="width: 10%" />
+                      <col style="width: 11%" />
+                      <col style="width: 12%" />
+                      <col style="width: 28%" />
+                      <col style="width: 16%" />
+                      <col style="width: 12%" />
+                    </colgroup>
+                    <thead>
+                      <tr class="group-head">
+                        <th colspan="2">Sale</th>
+                        <th colspan="5">Entra</th>
+                      </tr>
+                      <tr>
+                        <th>N° carne</th>
+                        <th>Minuto cambio</th>
+                        <th>N° carne</th>
+                        <th>N° camiseta</th>
+                        <th>Nombre</th>
+                        <th>Firma</th>
+                        <th>Minuto amonestado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="cambios-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="results-grid">
+                <div class="paper-section">
+                  <div class="band">Resultado</div>
+                  <div class="table-wrap">
+                    <table class="paper-table">
+                      <colgroup>
+                        <col style="width: 72%" />
+                        <col style="width: 28%" />
+                      </colgroup>
+                      <thead>
+                        <tr>
+                          <th>Club</th>
+                          <th>Goles</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><input name="resultado_club" type="text" /></td>
+                          <td><input name="resultado_goles_club" type="text" inputmode="numeric" /></td>
+                        </tr>
+                        <tr>
+                          <td><input name="resultado_rival" type="text" /></td>
+                          <td><input name="resultado_goles_rival" type="text" inputmode="numeric" /></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="paper-section">
+                  <div class="band">Goleadores</div>
+                  <div class="table-wrap">
+                    <table class="paper-table paper-table--goleadores">
+                      <thead>
+                        <tr>
+                          <th colspan="4">N° carne / minuto</th>
+                        </tr>
+                      </thead>
+                      <tbody id="goleadores-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="sheet" data-screen="reverso">
+            <div class="paper">
+              <section class="paper-section">
+                <div class="band">Expulsado</div>
+                <div class="table-wrap">
+                  <table class="paper-table paper-table--expulsados">
+                    <colgroup>
+                      <col style="width: 14%" />
+                      <col style="width: 14%" />
+                      <col style="width: 45%" />
+                      <col style="width: 17%" />
+                      <col style="width: 10%" />
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>N° carne</th>
+                        <th>N° camiseta</th>
+                        <th>Motivo</th>
+                        <th></th>
+                        <th>Minuto expulsado</th>
+                      </tr>
+                    </thead>
+                    <tbody id="expulsados-body"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="paper-section">
+                <div class="band">Constancias</div>
+                <div class="lined-box">
+                  <textarea name="constancias"></textarea>
+                </div>
+              </section>
+
+              <section class="officials-grid">
+                <div class="info-box">
+                  <div class="info-box__top info-box__top--triple">
+                    <div class="info-box__title">1er asistente.</div>
+                    <div class="info-box__meta">N°</div>
+                    <input class="info-box__top-input" name="asistente1_numero" type="text" />
+                  </div>
+                  <div class="mini-table">
+                    <div class="mini-table__head">Nombre</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="asistente1_nombre" type="text" />
+                    <input name="asistente1_firma" type="text" />
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <div class="info-box__top info-box__top--triple">
+                    <div class="info-box__title">2do asistente</div>
+                    <div class="info-box__meta">N°</div>
+                    <input class="info-box__top-input" name="asistente2_numero" type="text" />
+                  </div>
+                  <div class="mini-table">
+                    <div class="mini-table__head">Nombre</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="asistente2_nombre" type="text" />
+                    <input name="asistente2_firma" type="text" />
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <div class="info-box__top info-box__top--triple">
+                    <div class="info-box__title">Delegado</div>
+                    <div class="info-box__meta">C.I. N°</div>
+                    <input class="info-box__top-input" name="delegado_ci" type="text" />
+                  </div>
+                  <div class="mini-table">
+                    <div class="mini-table__head">Nombre</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="delegado_nombre" type="text" />
+                    <input name="delegado_firma" type="text" />
+                  </div>
+                </div>
+
+                <div class="info-box">
+                  <div class="info-box__top info-box__top--triple">
+                    <div class="info-box__title">Arbitro</div>
+                    <div class="info-box__meta">N°</div>
+                    <input class="info-box__top-input" name="arbitro_numero" type="text" />
+                  </div>
+                  <div class="mini-table">
+                    <div class="mini-table__head">Nombre</div>
+                    <div class="mini-table__head">Firma</div>
+                    <input name="arbitro_nombre" type="text" />
+                    <input name="arbitro_firma" type="text" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="footer-copy">
+                <p>
+                  Con nuestra firma, en condicion de integrantes de la Liga
+                  Universitaria de Deportes, nos comprometemos a promover el fair play.
+                </p>
+                <h3>Constancias en los formularios</h3>
+                <p>
+                  Delegados o Capitanes deberan dejar asentado en los formularios:
+                  A) Nombres de los clubes en pugna y divisional a la que pertenecen;
+                  B) Lugar de disputa del partido; C) Fecha y rueda del Campeonato a
+                  que corresponde; D) Nombre del Campeonato; E) Nomina de los jugadores
+                  titulares y de los cambios que se produzcan; F) Toda denuncia o
+                  constancia que consideren pertinente.
+                </p>
+                <p>
+                  Juez dejara asentado: A) El resultado del partido; B) El nombre de los
+                  jugadores autores de los goles; C) Las observaciones y denuncias del
+                  caso; D) El nombre de los jugadores expulsados y/o sancionados; E) Dia y hora del comienzo y terminacion del partido.
+                </p>
+                <p>Firma: Los formularios deberan ser firmados por los Jueces, Capitanes y Delegados de los clubes.</p>
+              </section>
+            </div>
+          </section>
+        </form>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  </body>
+</html>
