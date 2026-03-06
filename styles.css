@@ -6,6 +6,7 @@
   --line: rgba(63, 125, 115, 0.45);
   --text: #1f5345;
   --toolbar: rgba(232, 247, 242, 0.96);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
@@ -24,6 +25,8 @@ body {
   background:
     radial-gradient(circle at top, rgba(0, 166, 81, 0.09), transparent 30%),
     linear-gradient(180deg, #efe4dc 0%, #d6cbc3 100%);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 button,
@@ -46,50 +49,56 @@ select {
 }
 
 .app {
-  width: min(100%, 980px);
+  width: min(100%, 560px);
   margin: 0 auto;
-  padding: 10px 8px 32px;
+  padding: 8px 6px calc(90px + var(--safe-bottom));
 }
 
 .mobile-toolbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  left: 6px;
+  right: 6px;
+  bottom: calc(8px + var(--safe-bottom));
   z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid rgba(0, 120, 70, 0.12);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--toolbar);
   backdrop-filter: blur(10px);
 }
 
 .toolbar__group {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .screen-switch,
+.view-switch,
 .tool-button {
   border: 1px solid rgba(0, 120, 70, 0.18);
   border-radius: 999px;
-  padding: 10px 14px;
+  min-height: 40px;
+  padding: 8px 12px;
   color: var(--green-dark);
   background: #fff;
   font-weight: 700;
+  font-size: 0.88rem;
 }
 
 .screen-switch.is-active,
+.view-switch.is-active,
 .tool-button {
   color: #fff;
   background: var(--green);
 }
 
 .screens {
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .sheet {
@@ -109,18 +118,18 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .paper {
-  width: min(100%, 860px);
+  width: 100%;
   margin: 0 auto;
-  padding: 18px 20px 16px;
+  padding: 11px 9px 12px;
   border: 1px solid rgba(48, 119, 109, 0.4);
   background: linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
-  box-shadow: 0 20px 50px rgba(52, 71, 66, 0.18);
+  box-shadow: 0 10px 24px rgba(52, 71, 66, 0.18);
 }
 
 .sheet-head {
   display: grid;
-  grid-template-columns: 1.2fr 2fr 1.05fr;
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 8px;
   align-items: start;
 }
 
@@ -179,17 +188,17 @@ body.capture-pdf .mobile-toolbar {
 
 .brand-box {
   display: grid;
-  grid-template-columns: 86px 1fr;
+  grid-template-columns: 64px 1fr;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .brand-mark {
   display: grid;
   place-items: center;
-  min-height: 106px;
+  min-height: 66px;
   color: var(--green);
-  font-size: 3rem;
+  font-size: 2.2rem;
   font-weight: 800;
   letter-spacing: -0.06em;
 }
@@ -203,14 +212,14 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .brand-copy__lud {
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 800;
   line-height: 0.95;
   text-transform: uppercase;
 }
 
 .brand-copy__cat {
-  font-size: 1.25rem;
+  font-size: 0.98rem;
   font-weight: 800;
   line-height: 0.95;
   text-transform: uppercase;
@@ -218,9 +227,9 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .mission {
-  margin: 8px 0 10px;
+  margin: 6px 0 8px;
   text-align: center;
-  font-size: 0.82rem;
+  font-size: 0.7rem;
   font-style: italic;
 }
 
@@ -230,25 +239,26 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .band {
-  min-height: 28px;
+  min-height: 24px;
   border: 1px solid var(--line);
   text-align: center;
   text-transform: uppercase;
-  font-size: 0.9rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 28px;
+  line-height: 24px;
 }
 
 .band-field > input {
-  min-height: 44px;
+  min-height: 38px;
   border: 1px solid var(--line);
   border-top: 0;
+  font-size: 16px;
 }
 
 .quad-grid {
   display: grid;
-  grid-template-columns: 2.2fr 0.7fr 0.7fr 0.7fr;
+  grid-template-columns: 1fr;
   gap: 8px;
 }
 
@@ -260,6 +270,8 @@ body.capture-pdf .mobile-toolbar {
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .paper-table {
@@ -268,12 +280,24 @@ body.capture-pdf .mobile-toolbar {
   table-layout: fixed;
 }
 
+.paper-table--changes {
+  min-width: 760px;
+}
+
+.paper-table--expulsados {
+  min-width: 720px;
+}
+
+.paper-table--goleadores {
+  min-width: 500px;
+}
+
 .paper-table thead th,
 .group-head th {
   border-right: 1px solid rgba(255, 255, 255, 0.4);
   padding: 4px 3px;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.64rem;
   font-weight: 700;
   line-height: 1.05;
 }
@@ -290,7 +314,7 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .paper-table td {
-  height: 30px;
+  height: 32px;
   border-top: 1px solid var(--line);
   border-right: 1px solid var(--line);
   padding: 0;
@@ -313,15 +337,16 @@ body.capture-pdf .mobile-toolbar {
 .paper-table td textarea,
 .paper-table td select {
   height: 100%;
-  min-height: 29px;
+  min-height: 31px;
+  font-size: 16px;
 }
 
 .double-boxes,
 .results-grid,
 .officials-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .info-box__top {
@@ -331,17 +356,17 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .info-box__top--triple {
-  grid-template-columns: minmax(0, 1fr) 84px 126px;
+  grid-template-columns: minmax(0, 1fr) 62px 94px;
 }
 
 .info-box__title,
 .info-box__meta {
   display: flex;
   align-items: center;
-  min-height: 28px;
+  min-height: 24px;
   padding: 0 10px;
   text-transform: uppercase;
-  font-size: 0.84rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: #fff;
   background: var(--green);
@@ -357,10 +382,11 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .info-box__top-input {
-  min-height: 28px;
+  min-height: 24px;
   padding: 0 8px;
   background: rgba(255, 255, 255, 0.88);
   border-left: 1px solid var(--line);
+  font-size: 16px;
 }
 
 .mini-table {
@@ -377,12 +403,12 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .mini-table__head {
-  min-height: 28px;
+  min-height: 24px;
   border-right: 1px solid rgba(255, 255, 255, 0.4);
   text-align: center;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  line-height: 28px;
+  font-size: 0.66rem;
+  line-height: 24px;
 }
 
 .mini-table__head:last-of-type {
@@ -390,9 +416,10 @@ body.capture-pdf .mobile-toolbar {
 }
 
 .mini-table input {
-  min-height: 44px;
+  min-height: 38px;
   border-top: 1px solid var(--line);
   border-right: 1px solid var(--line);
+  font-size: 16px;
 }
 
 .mini-table input:nth-last-child(1) {
@@ -411,6 +438,7 @@ body.capture-pdf .mobile-toolbar {
   inset: 0;
   padding: 10px 12px;
   resize: none;
+  font-size: 16px;
 }
 
 .acato-cell {
@@ -485,7 +513,7 @@ body.capture-pdf .mobile-toolbar {
 .footer-copy {
   margin-top: 12px;
   text-align: center;
-  font-size: 0.84rem;
+  font-size: 0.68rem;
   line-height: 1.15;
 }
 
@@ -493,7 +521,7 @@ body.capture-pdf .mobile-toolbar {
   margin: 8px 0 6px;
   color: var(--green-dark);
   text-transform: uppercase;
-  font-size: 1.05rem;
+  font-size: 0.9rem;
 }
 
 .footer-copy p {
@@ -581,97 +609,220 @@ body.capture-pdf .sheet[data-screen="frente"] .info-box__top-input {
   font-size: 0.74rem;
 }
 
-@media (max-width: 760px) {
+@media (min-width: 900px) {
   .app {
-    padding-left: 4px;
-    padding-right: 4px;
+    width: min(100%, 980px);
+    padding: 10px 8px 32px;
   }
 
   .mobile-toolbar {
-    padding: 8px;
+    position: sticky;
+    left: auto;
+    right: auto;
+    top: 0;
+    bottom: auto;
+    border-radius: 16px;
+    gap: 10px;
+    padding: 10px;
   }
 
-  .paper {
-    padding: 12px 10px 14px;
-  }
-
-  .sheet-head {
-    grid-template-columns: 1fr;
+  .toolbar__group {
     gap: 8px;
   }
 
-  .brand-box {
-    grid-template-columns: 64px 1fr;
-  }
-
-  .brand-mark {
-    min-height: 64px;
-    font-size: 2.4rem;
-  }
-
-  .brand-copy__lud,
-  .brand-copy__cat {
+  .screen-switch,
+  .tool-button {
+    min-height: auto;
+    padding: 10px 14px;
     font-size: 1rem;
   }
 
-  .quad-grid,
-  .double-boxes,
-  .results-grid,
-  .officials-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .screens {
+    margin-top: 12px;
+  }
+
+  .paper {
+    width: min(100%, 860px);
+    padding: 18px 20px 16px;
+    box-shadow: 0 20px 50px rgba(52, 71, 66, 0.18);
+  }
+
+  .sheet-head {
+    grid-template-columns: 1.2fr 2fr 1.05fr;
+    gap: 18px;
+  }
+
+  .brand-box {
+    grid-template-columns: 86px 1fr;
+    gap: 14px;
+  }
+
+  .brand-mark {
+    min-height: 106px;
+    font-size: 3rem;
+  }
+
+  .brand-copy__lud {
+    font-size: 1.3rem;
+  }
+
+  .brand-copy__cat {
+    font-size: 1.25rem;
+  }
+
+  .mission {
+    margin: 8px 0 10px;
+    font-size: 0.82rem;
+  }
+
+  .quad-grid {
+    grid-template-columns: 2.2fr 0.7fr 0.7fr 0.7fr;
+  }
+
+  .paper-table--changes,
+  .paper-table--expulsados,
+  .paper-table--goleadores {
+    min-width: 0;
   }
 
   .paper-table thead th,
-  .group-head th,
-  .band,
-  .box-title,
-  .info-box__title,
-  .info-box__meta,
-  .mini-table__head {
-    font-size: 0.68rem;
+  .group-head th {
+    font-size: 0.78rem;
   }
 
   .paper-table td {
-    height: 34px;
+    height: 30px;
   }
 
   .paper-table td input,
   .paper-table td textarea,
   .paper-table td select {
-    min-height: 33px;
-    font-size: 0.82rem;
+    min-height: 29px;
+    font-size: 1rem;
   }
 
-  .band-field > input,
-  .mini-table input {
-    min-height: 40px;
-    font-size: 0.92rem;
+  .band {
+    min-height: 28px;
+    line-height: 28px;
+    font-size: 0.9rem;
   }
 
-  .info-box__top-input {
-    font-size: 0.86rem;
+  .band-field > input {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .double-boxes,
+  .results-grid,
+  .officials-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
   }
 
   .info-box__top--triple {
-    grid-template-columns: minmax(0, 1fr) 62px 94px;
+    grid-template-columns: minmax(0, 1fr) 84px 126px;
   }
 
-  .acato-cell {
-    padding: 2px 4px;
+  .info-box__title,
+  .info-box__meta {
+    min-height: 28px;
+    font-size: 0.84rem;
   }
 
-  .acato-option {
-    gap: 4px;
+  .info-box__top-input {
+    min-height: 28px;
+    font-size: 1rem;
   }
 
-  .acato-option span {
-    font-size: 0.6rem;
+  .mini-table__head {
+    min-height: 28px;
+    font-size: 0.8rem;
+    line-height: 28px;
+  }
+
+  .mini-table input {
+    min-height: 44px;
+    font-size: 1rem;
   }
 
   .footer-copy {
-    font-size: 0.72rem;
+    font-size: 0.84rem;
   }
+
+  .footer-copy h3 {
+    font-size: 1.05rem;
+  }
+}
+
+body.force-desktop .app {
+  width: min(100%, 980px) !important;
+  padding: 10px 8px 32px !important;
+}
+
+body.force-desktop .mobile-toolbar {
+  position: sticky !important;
+  left: auto !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: auto !important;
+  border-radius: 16px !important;
+  gap: 10px !important;
+  padding: 10px !important;
+}
+
+body.force-desktop .screens {
+  margin-top: 12px !important;
+}
+
+body.force-desktop .paper {
+  width: min(100%, 860px) !important;
+  padding: 18px 20px 16px !important;
+  box-shadow: 0 20px 50px rgba(52, 71, 66, 0.18) !important;
+}
+
+body.force-desktop .sheet-head {
+  grid-template-columns: 1.2fr 2fr 1.05fr !important;
+  gap: 18px !important;
+}
+
+body.force-desktop .quad-grid {
+  grid-template-columns: 2.2fr 0.7fr 0.7fr 0.7fr !important;
+}
+
+body.force-desktop .double-boxes,
+body.force-desktop .results-grid,
+body.force-desktop .officials-grid {
+  grid-template-columns: 1fr 1fr !important;
+  gap: 18px !important;
+}
+
+body.force-mobile .app {
+  width: min(100%, 560px) !important;
+  padding: 8px 6px calc(90px + var(--safe-bottom)) !important;
+}
+
+body.force-mobile .mobile-toolbar {
+  position: fixed !important;
+  left: 6px !important;
+  right: 6px !important;
+  bottom: calc(8px + var(--safe-bottom)) !important;
+  top: auto !important;
+  border-radius: 14px !important;
+  gap: 8px !important;
+  padding: 8px !important;
+}
+
+body.force-mobile .screens {
+  margin-top: 0 !important;
+}
+
+body.force-mobile .sheet-head,
+body.force-mobile .quad-grid,
+body.force-mobile .double-boxes,
+body.force-mobile .results-grid,
+body.force-mobile .officials-grid {
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
 }
 
 @media print {

@@ -1,4 +1,5 @@
 const STORAGE_KEY = "lud-formulario-papel";
+const VIEW_MODE_KEY = "lud-view-mode";
 
 const rowDefinitions = [
   {
@@ -40,6 +41,7 @@ const rowDefinitions = [
 const form = document.querySelector("#match-form");
 const switches = [...document.querySelectorAll("[data-screen-target]")];
 const sheets = [...document.querySelectorAll("[data-screen]")];
+const viewSwitches = [...document.querySelectorAll("[data-view-mode]")];
 
 bootstrap();
 
@@ -47,6 +49,8 @@ function bootstrap() {
   buildStaticRows();
   restoreState();
   bindScreenSwitches();
+  bindViewModes();
+  restoreViewMode();
   bindActions();
   bindPrintScaling();
   form.addEventListener("input", debounce(saveState, 250));
@@ -198,6 +202,32 @@ function bindActions() {
     button.addEventListener("click", async () => {
       await printAsFixedPages();
     });
+  });
+}
+
+function bindViewModes() {
+  viewSwitches.forEach((button) => {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.viewMode;
+      applyViewMode(mode);
+      localStorage.setItem(VIEW_MODE_KEY, mode);
+    });
+  });
+}
+
+function restoreViewMode() {
+  const saved = localStorage.getItem(VIEW_MODE_KEY);
+  if (!saved) return;
+  applyViewMode(saved);
+}
+
+function applyViewMode(mode) {
+  const isDesktop = mode === "desktop";
+  document.body.classList.toggle("force-desktop", isDesktop);
+  document.body.classList.toggle("force-mobile", !isDesktop);
+
+  viewSwitches.forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.viewMode === mode);
   });
 }
 
